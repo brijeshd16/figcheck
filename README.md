@@ -1,5 +1,10 @@
 # figcheck
 
+[![test](https://github.com/brijeshd16/figcheck/actions/workflows/test.yml/badge.svg)](https://github.com/brijeshd16/figcheck/actions/workflows/test.yml)
+[![Python 3.10 to 3.13](https://img.shields.io/badge/python-3.10%20to%203.13-3776ab)](https://github.com/brijeshd16/figcheck/blob/main/pyproject.toml)
+[![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)](https://github.com/brijeshd16/figcheck/blob/main/pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/brijeshd16/figcheck/blob/main/LICENSE)
+
 Catch made-up numbers in RAG answers.
 
 A model answering from retrieved documents will now and then write a figure that isn't in any of them. A response rate one point off, a hazard ratio borrowed from another trial, a sample size from nowhere. The sentence reads fine and the citation looks right, so nobody notices. In most products that's embarrassing. In pharma, insurance or finance it's a compliance problem.
