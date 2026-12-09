@@ -46,7 +46,7 @@ sources = {
 answer = "The response rate was 38.5% [1]. Median PFS was 9.4 months [2]."
 
 report = check(answer, sources)
-report.ok          # False
+report.ok  # False
 for f in report.findings:
     print(f.kind, f.describe())
 # unsupported 9.4 is not in [2]
