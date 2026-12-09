@@ -1,0 +1,89 @@
+# figcheck
+
+Catch made-up numbers in RAG answers.
+
+A model answering from retrieved documents will now and then write a figure that isn't in any of them. A response rate one point off, a hazard ratio borrowed from another trial, a sample size from nowhere. The sentence reads fine and the citation looks right, so nobody notices. In most products that's embarrassing. In pharma, insurance or finance it's a compliance problem.
+
+figcheck takes an answer and the sources it cites, finds every number in each sentence and checks that it appears in one of the sources that sentence cites. It doesn't call a model, has no dependencies and runs in a few milliseconds, so you can put it in front of every answer before a user sees it.
+
+## Install
+
+```
+pip install git+https://github.com/brijeshd16/figcheck
+```
+
+Python 3.10 or newer.
+
+## Try it
+
+The `examples` folder has three short trial summaries and an answer written from them:
+
+```
+$ figcheck examples/answer.md --sources examples/sources
+unsupported     9.4 is not in [2]
+                > Median progression-free survival was 9.4 months (HR 0.72; 95% CI 0.61 to 0.89) [2].
+wrong_source    21% is not in [1] but appears in [3]
+                > Serious adverse events were seen in 21% of patients [1].
+uncited         figures with no citation: 6%
+                > Around 6% stopped treatment early.
+
+10 figures in 4 sentences: 3 problem(s)
+```
+
+The source says 9.2 months, not 9.4. The 21% is real but it came from source 3, and the answer cites source 1. The last sentence has a figure and no citation at all.
+
+The exit code is 1 when anything is found, so it works as a gate in a pipeline or in CI. Add `--json` for a machine readable report.
+
+## In Python
+
+```python
+from figcheck import check
+
+sources = {
+    "1": "412 patients were randomised. The response rate was 38.5% with the study drug.",
+    "2": "Median progression-free survival was 9.2 months (HR 0.72; 95% CI 0.61-0.89).",
+}
+answer = "The response rate was 38.5% [1]. Median PFS was 9.4 months [2]."
+
+report = check(answer, sources)
+report.ok          # False
+for f in report.findings:
+    print(f.kind, f.describe())
+# unsupported 9.4 is not in [2]
+```
+
+Source ids are whatever your citation markers use. Integer keys work too.
+
+## What it reports
+
+| kind | meaning |
+| --- | --- |
+| `unsupported` | the figure is in none of the sources the sentence cites |
+| `wrong_source` | the figure is missing from the cited sources but appears in another source you passed in |
+| `uncited` | the sentence has figures and no citation (turn off with `--allow-uncited`) |
+| `missing_source` | a marker points at a source id you didn't provide |
+
+## How matching works
+
+- **Citation markers.** `[1]`, `[1, 2]`, `[1-3]` and `[2,4-6]`. A marker placed right after the full stop (`...in 2021.[3]`) is attached to the sentence before it. Pass your own regex to `check(..., marker=...)` if you use another style.
+- **Numbers.** Thousands separators, Unicode minus signs, ranges written with a hyphen or an en dash (`0.61-0.89` is two numbers, not a negative one), percentages, `p<0.001` and scientific notation. Numbers that belong to names, like IL-13 or PD-1, are ignored.
+- **Rounding.** A figure written with fewer decimals matches a source value that rounds to it, so `39%` is supported by `38.5%`. It never works the other way: `38.5%` is not supported by `39%`. Use `--exact` to turn rounding off.
+- **Percentages.** A percentage in the answer only matches a percentage in the source. `21%` is not supported by "21 centres".
+- **Years.** Four digit years are checked like any other number. `--skip-years` leaves them out.
+
+## What it doesn't do
+
+figcheck checks that a number is there, not that it means the same thing. If the source says 38.5% for placebo and the answer says 38.5% for the drug, it will pass. Treat it as a fast first filter that catches the common failure, and keep a slower check (a second model, or a person) for meaning.
+
+It also doesn't read decimal commas (`0,72`) or numbers written as words, and sentence splitting is rule based, so very unusual formatting can confuse it. Issues and pull requests with real examples are welcome.
+
+## Development
+
+```
+pip install -e ".[test]"
+pytest
+```
+
+## License
+
+MIT
