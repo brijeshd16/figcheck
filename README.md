@@ -59,6 +59,32 @@ for f in report.findings:
 
 Source ids are whatever your citation markers use. Integer keys work too.
 
+## Score answers in Langfuse
+
+Run figcheck on every answer and send the result to [Langfuse](https://langfuse.com) as a score on the trace. Failing answers then show up in the trace list with the exact figure that was wrong:
+
+```python
+from langfuse import get_client, observe
+from figcheck import check
+
+langfuse = get_client()
+
+@observe()
+def answer_question(question, sources):
+    answer = generate(question, sources)  # your model call
+    report = check(answer, sources)
+    langfuse.score_current_trace(
+        name="figcheck",
+        value=1.0 if report.ok else 0.0,
+        data_type="BOOLEAN",
+        comment="; ".join(f.describe() for f in report.findings) or "every figure is in a cited source",
+        metadata=report.to_dict(),
+    )
+    return answer
+```
+
+[`examples/langfuse_score.py`](https://github.com/brijeshd16/figcheck/blob/main/examples/langfuse_score.py) is a runnable version that also records how many figures failed.
+
 ## What it reports
 
 | kind | meaning |
