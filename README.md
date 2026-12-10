@@ -1,5 +1,6 @@
 # figcheck
 
+[![PyPI](https://img.shields.io/pypi/v/figcheck)](https://pypi.org/project/figcheck/)
 [![test](https://github.com/brijeshd16/figcheck/actions/workflows/test.yml/badge.svg)](https://github.com/brijeshd16/figcheck/actions/workflows/test.yml)
 [![Python 3.10 to 3.13](https://img.shields.io/badge/python-3.10%20to%203.13-3776ab)](https://github.com/brijeshd16/figcheck/blob/main/pyproject.toml)
 [![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)](https://github.com/brijeshd16/figcheck/blob/main/pyproject.toml)
@@ -14,7 +15,7 @@ figcheck takes an answer and the sources it cites, finds every number in each se
 ## Install
 
 ```
-pip install git+https://github.com/brijeshd16/figcheck
+pip install figcheck
 ```
 
 Python 3.10 or newer.
