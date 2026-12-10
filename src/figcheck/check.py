@@ -113,3 +113,33 @@ def _found(fig: Number, ids: list[str], numbers: dict[str, list[Number]], allow_
             if same_value(fig, n, allow_rounding=allow_rounding):
                 return True
     return False
+
+
+def check_batch(
+    items: list[tuple[str, Mapping[str | int, str]]],
+    *,
+    allow_rounding: bool = True,
+    require_citations: bool = True,
+    skip_years: bool = False,
+    marker: re.Pattern[str] = DEFAULT_MARKER,
+) -> dict:
+    """Run ``check`` across a list of ``(answer, sources)`` pairs and summarize."""
+    reports = [
+        check(
+            answer,
+            sources,
+            allow_rounding=allow_rounding,
+            require_citations=require_citations,
+            skip_years=skip_years,
+            marker=marker,
+        )
+        for answer, sources in items
+    ]
+    passed = sum(1 for r in reports if r.ok)
+    return {
+        "total": len(reports),
+        "passed": passed,
+        "failed": len(reports) - passed,
+        "ok": passed == len(reports),
+        "reports": [r.to_dict() for r in reports],
+    }

@@ -1,11 +1,12 @@
 """Check that the figures in a RAG answer appear in the sources it cites."""
 
-from .check import MISSING_SOURCE, UNCITED, UNSUPPORTED, WRONG_SOURCE, Finding, Report, check
+from .check import MISSING_SOURCE, UNCITED, UNSUPPORTED, WRONG_SOURCE, Finding, Report, check, check_batch
 from .citations import Sentence, split_sentences
 from .numbers import Number, find_numbers
 
 __all__ = [
     "check",
+    "check_batch",
     "Report",
     "Finding",
     "find_numbers",
