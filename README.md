@@ -105,6 +105,23 @@ def answer_question(question, sources):
 - **Percentages.** A percentage in the answer only matches a percentage in the source. `21%` is not supported by "21 centres".
 - **Years.** Four digit years are checked like any other number. `--skip-years` leaves them out.
 
+## Benchmark
+
+`benchmarks/cases.json` holds 40 clinical, insurance and finance RAG cases (20 clean answers with rounding, ranges, `p<0.001` and identifiers like `PD-1`/`IL-13`; 20 faulty answers split across `unsupported`, `wrong_source` and `uncited` errors).
+
+| Metric | Result |
+| --- | --- |
+| Precision | 100.0% (20/20, 0 false positives) |
+| Recall | 100.0% (20/20, 20/20 kind match) |
+| Median latency | 0.041 ms/answer |
+| p95 latency | 0.074 ms/answer |
+
+Reproduce locally:
+
+```
+python benchmarks/run_benchmark.py
+```
+
 ## What it doesn't do
 
 figcheck checks that a number is there, not that it means the same thing. If the source says 38.5% for placebo and the answer says 38.5% for the drug, it will pass. Treat it as a fast first filter that catches the common failure, and keep a slower check (a second model, or a person) for meaning.

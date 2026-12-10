@@ -1,0 +1,372 @@
+[
+  {
+    "id": "clean_01",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "412 patients were randomised. The overall response rate was 38.5% with the study drug versus 19.2% with placebo."
+    },
+    "answer": "In the trial of 412 patients, the response rate was 38.5% with the study drug and 19.2% with placebo [1]."
+  },
+  {
+    "id": "clean_02",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Median progression-free survival was 9.2 months (HR 0.72; 95% CI 0.61-0.89; p<0.001)."
+    },
+    "answer": "Median PFS reached 9.2 months with HR 0.72 (95% CI 0.61 to 0.89, p<0.001) [1]."
+  },
+  {
+    "id": "clean_03",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "The response rate was 38.5% in the PD-1 positive cohort of 1,240 patients."
+    },
+    "answer": "About 39% of the 1240 PD-1 positive patients responded [1]."
+  },
+  {
+    "id": "clean_04",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "IL-13 inhibition reduced flare rates by 44% at week 52.",
+      "2": "Serious adverse events occurred in 6.4% of treated patients."
+    },
+    "answer": "IL-13 blockade cut flares by 44% at week 52 [1]. Serious adverse events were seen in 6.4% of patients [2]."
+  },
+  {
+    "id": "clean_05",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Annual revenue rose 14.2% to $2.45 billion in 2025."
+    },
+    "answer": "Revenue grew 14.2% to $2.45 billion in 2025 [1]."
+  },
+  {
+    "id": "clean_06",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Combined ratio improved from 96.8% in 2024 to 93.1% in 2025 across 18 markets."
+    },
+    "answer": "Across 18 markets, the combined ratio moved from 96.8% in 2024 to 93.1% in 2025 [1]."
+  },
+  {
+    "id": "clean_07",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Dose escalation tested 50 mg, 100 mg, and 200 mg once daily.",
+      "2": "Mean half-life was 14.6 hours."
+    },
+    "answer": "Doses of 50 mg, 100 mg, and 200 mg were evaluated [1], with a mean half-life of 14.6 hours [2]."
+  },
+  {
+    "id": "clean_08",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "HbA1c decreased by -1.3% from a baseline of 8.4%."
+    },
+    "answer": "From a baseline of 8.4%, HbA1c changed by -1.3% [1]."
+  },
+  {
+    "id": "clean_09",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "The study enrolled 3,450 participants across 112 sites in 22 countries."
+    },
+    "answer": "Enrollment reached 3,450 participants at 112 sites across 22 countries [1]."
+  },
+  {
+    "id": "clean_10",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Claim settlement time fell from 14 days to 3.5 days.",
+      "2": "Customer retention stayed at 91.4%."
+    },
+    "answer": "Settlement time dropped from 14 to 3.5 days while retention held at 91.4% [1, 2]."
+  },
+  {
+    "id": "clean_11",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Discontinuation due to adverse events was 4.8%.",
+      "2": "Follow-up duration was 24 months.",
+      "3": "Overall survival at 24 months was 78.2%."
+    },
+    "answer": "Over 24 months of follow-up, overall survival was 78.2% and 4.8% discontinued for adverse events [1-3]."
+  },
+  {
+    "id": "clean_12",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Sensitivity was 94.7% and specificity was 98.1% on 600 validation samples."
+    },
+    "answer": "On 600 samples, sensitivity was 95% and specificity was 98% [1]."
+  },
+  {
+    "id": "clean_13",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Median age was 64 years (range 29-83)."
+    },
+    "answer": "Patients had a median age of 64 years (range 29 to 83) [1]."
+  },
+  {
+    "id": "clean_14",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "HER2-low expression was confirmed in 55.3% of biopsies."
+    },
+    "answer": "HER2-low status appeared in 55.3% of biopsies [1]."
+  },
+  {
+    "id": "clean_15",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Operating margin reached 18.7% in Q4 2025."
+    },
+    "answer": "Operating margin was 18.7% in 2025.[1]"
+  },
+  {
+    "id": "clean_16",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Viral load fell below 50 copies/mL in 89.6% of subjects at week 48."
+    },
+    "answer": "At week 48, 89.6% had viral load under 50 copies/mL [1]."
+  },
+  {
+    "id": "clean_17",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "The portfolio covers 420,000 motor policies and 185,000 home policies."
+    },
+    "answer": "The migration covers 420,000 motor and 185,000 home policies [1]."
+  },
+  {
+    "id": "clean_18",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "Plasma concentration peaked at 1.5e-3 mol/L after 2 hours."
+    },
+    "answer": "Peak concentration reached 1.5e-3 mol/L at 2 hours [1]."
+  },
+  {
+    "id": "clean_19",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "The drug showed no statistically significant benefit in the subgroup."
+    },
+    "answer": "No statistically significant benefit was observed in the subgroup [1]."
+  },
+  {
+    "id": "clean_20",
+    "expect_ok": true,
+    "expected_kinds": [],
+    "sources": {
+      "1": "ETL runtime dropped from 12 hours to 2 hours across 6 brands."
+    },
+    "answer": "Rebuilt pipelines cut runtime from 12 hours to 2 hours across 6 brands [1]."
+  },
+  {
+    "id": "fault_unsupported_01",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Median progression-free survival was 9.2 months (HR 0.72; 95% CI 0.61-0.89)."
+    },
+    "answer": "Median progression-free survival was 9.4 months (HR 0.72; 95% CI 0.61-0.89) [1]."
+  },
+  {
+    "id": "fault_unsupported_02",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Overall response rate was 38.5% among 412 patients."
+    },
+    "answer": "Overall response rate was 41.5% among 412 patients [1]."
+  },
+  {
+    "id": "fault_unsupported_03",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "About 39% of patients responded to therapy."
+    },
+    "answer": "Exactly 38.5% of patients responded to therapy [1]."
+  },
+  {
+    "id": "fault_unsupported_04",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "The trial ran across 21 centres in Europe."
+    },
+    "answer": "Adverse events occurred in 21% of European patients [1]."
+  },
+  {
+    "id": "fault_unsupported_05",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Annual savings were projected at $120,000."
+    },
+    "answer": "Annual savings were projected at $150,000 [1]."
+  },
+  {
+    "id": "fault_unsupported_06",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Combined ratio improved to 93.1% in 2025."
+    },
+    "answer": "Combined ratio improved to 91.3% in 2025 [1]."
+  },
+  {
+    "id": "fault_unsupported_07",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Hazard ratio was 0.72 (95% CI 0.61-0.89; p=0.002)."
+    },
+    "answer": "Hazard ratio was 0.72 (95% CI 0.61-0.89; p=0.001) [1]."
+  },
+  {
+    "id": "fault_unsupported_08",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Study enrolled 1,240 patients across 18 countries."
+    },
+    "answer": "Study enrolled 1,420 patients across 18 countries [1]."
+  },
+  {
+    "id": "fault_unsupported_09",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Operating margin reached 18.7% in 2025."
+    },
+    "answer": "Operating margin reached 18.7% in 2026 [1]."
+  },
+  {
+    "id": "fault_unsupported_10",
+    "expect_ok": false,
+    "expected_kinds": ["unsupported"],
+    "sources": {
+      "1": "Median overall survival was 22.4 months."
+    },
+    "answer": "Median overall survival was 24.2 months [1]."
+  },
+  {
+    "id": "fault_wrong_source_01",
+    "expect_ok": false,
+    "expected_kinds": ["wrong_source"],
+    "sources": {
+      "1": "412 patients were randomised.",
+      "2": "Serious adverse events were seen in 21% of patients."
+    },
+    "answer": "Serious adverse events were seen in 21% of patients [1]."
+  },
+  {
+    "id": "fault_wrong_source_02",
+    "expect_ok": false,
+    "expected_kinds": ["wrong_source"],
+    "sources": {
+      "1": "Revenue grew 14.2% in 2025.",
+      "2": "Operating margin reached 18.7%."
+    },
+    "answer": "Operating margin reached 18.7% [1]."
+  },
+  {
+    "id": "fault_wrong_source_03",
+    "expect_ok": false,
+    "expected_kinds": ["wrong_source"],
+    "sources": {
+      "1": "Median PFS was 9.2 months.",
+      "2": "Overall survival at 24 months was 78.2%."
+    },
+    "answer": "Overall survival at 24 months was 78.2% [1]."
+  },
+  {
+    "id": "fault_wrong_source_04",
+    "expect_ok": false,
+    "expected_kinds": ["wrong_source"],
+    "sources": {
+      "1": "Combined ratio was 93.1%.",
+      "2": "Customer retention stayed at 91.4%."
+    },
+    "answer": "Customer retention stayed at 91.4% [1]."
+  },
+  {
+    "id": "fault_wrong_source_05",
+    "expect_ok": false,
+    "expected_kinds": ["wrong_source"],
+    "sources": {
+      "1": "Dose was 100 mg once daily.",
+      "2": "Mean half-life was 14.6 hours."
+    },
+    "answer": "Mean half-life was 14.6 hours [1]."
+  },
+  {
+    "id": "fault_uncited_01",
+    "expect_ok": false,
+    "expected_kinds": ["uncited"],
+    "sources": {
+      "1": "Around 6% stopped treatment early."
+    },
+    "answer": "Around 6% stopped treatment early."
+  },
+  {
+    "id": "fault_uncited_02",
+    "expect_ok": false,
+    "expected_kinds": ["uncited"],
+    "sources": {
+      "1": "412 patients were enrolled."
+    },
+    "answer": "The trial enrolled 412 patients across multiple sites."
+  },
+  {
+    "id": "fault_uncited_03",
+    "expect_ok": false,
+    "expected_kinds": ["uncited"],
+    "sources": {
+      "1": "Combined ratio improved to 93.1%."
+    },
+    "answer": "Combined ratio improved to 93.1%."
+  },
+  {
+    "id": "fault_uncited_04",
+    "expect_ok": false,
+    "expected_kinds": ["uncited"],
+    "sources": {
+      "1": "ETL runtime fell from 12 hours to 2 hours."
+    },
+    "answer": "ETL runtime fell from 12 hours to 2 hours."
+  },
+  {
+    "id": "fault_uncited_05",
+    "expect_ok": false,
+    "expected_kinds": ["uncited"],
+    "sources": {
+      "1": "Projected savings were $120,000 per year."
+    },
+    "answer": "Projected savings were $120,000 per year."
+  }
+]
