@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>figcheck: try it in your browser</title>
+<meta name="description" content="Paste a RAG answer and its sources. figcheck marks every number that isn't in the source its sentence cites. Runs in your browser.">
+<meta property="og:title" content="figcheck: catch made-up numbers in RAG answers">
+<meta property="og:description" content="Paste an answer and its sources and see which numbers aren't in the source they cite. Runs in your browser.">
+<meta property="og:image" content="https://brijeshd16.github.io/figcheck/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(instrument-serif.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url(instrument-serif-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 400 600; src: url(inter.woff2) format("woff2"); font-display: swap; }
+:root { --bg: #0b0b0c; --card: #151517; --line: #26262a; --line-2: #34343a; --text: #f2efe8; --text-2: #b3afa6; --text-3: #7d7a74; --gold: #d6b97c; --gold-2: #ecd9ae; --red: #e8a090; --green: #9cc9a0; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--gold-2); text-underline-offset: 3px; }
+main { max-width: 1100px; margin: 0 auto; padding: 56px 24px 80px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+h1 { margin: 12px 0 8px; font: italic 400 clamp(52px, 8vw, 84px)/1 "Instrument Serif", Georgia, serif; color: var(--gold-2); }
+.lede { margin: 0; max-width: 40em; color: var(--text-2); font-size: 18px; }
+.links { margin-top: 14px; font-size: 14px; color: var(--text-3); }
+.links a { margin-right: 16px; }
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; margin-top: 40px; }
+label { display: block; margin: 0 0 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+textarea { width: 100%; resize: vertical; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: 400 15px/1.55 Inter, system-ui, sans-serif; }
+textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+#answer { min-height: 190px; }
+.source { margin-bottom: 14px; }
+.source textarea { min-height: 84px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+button { font: 500 14.5px/1 Inter, sans-serif; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--text); cursor: pointer; }
+button.go { background: var(--gold); border-color: var(--gold); color: #17130b; }
+button:disabled { opacity: .5; cursor: wait; }
+.status { font-size: 14px; color: var(--text-3); }
+.out { margin-top: 36px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+.out[hidden] { display: none; }
+.verdict { margin: 0 0 16px; font: 400 32px/1.1 "Instrument Serif", Georgia, serif; }
+.verdict.bad em { color: var(--red); } .verdict.good em { color: var(--green); }
+.marked { margin: 0; color: var(--text-2); font-size: 17px; line-height: 1.8; white-space: pre-wrap; }
+mark { padding: 1px 4px; border-radius: 5px; color: inherit; }
+mark.ok { background: rgba(156, 201, 160, .16); box-shadow: inset 0 -2px 0 rgba(156, 201, 160, .6); }
+mark.bad { background: rgba(232, 160, 144, .2); box-shadow: inset 0 -2px 0 var(--red); color: var(--text); }
+ul.findings { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+ul.findings li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.kind { display: inline-block; min-width: 118px; font: 400 13px/1 "DejaVu Sans Mono", ui-monospace, monospace; color: var(--red); }
+.kind.wrong_source, .kind.uncited { color: var(--gold-2); }
+.quote { display: block; margin-top: 6px; font-size: 14px; color: var(--text-3); }
+.note { margin-top: 40px; font-size: 14px; color: var(--text-3); max-width: 46em; }
+pre { display: inline; font: 400 14px "DejaVu Sans Mono", ui-monospace, monospace; color: var(--gold-2); }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } main { padding-top: 36px; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">Python library · runs in your browser</span>
+  <h1>figcheck</h1>
+  <p class="lede">Paste an answer from your RAG system and the sources it cites. Every number that isn't in the source its sentence cites gets marked.</p>
+  <p class="links"><a href="https://github.com/brijeshd16/figcheck">GitHub</a><a href="https://pypi.org/project/figcheck/">PyPI</a><a href="https://brijeshd16.com/notes/rag-numbers">Why numbers go wrong</a></p>
+
+  <div class="grid">
+    <div>
+      <label for="answer">Answer, with citation markers like [1]</label>
+      <textarea id="answer" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="go" id="run" disabled>Loading Python…</button>
+        <span class="status" id="status">Starting Python in your browser. This takes a few seconds the first time.</span>
+      </div>
+    </div>
+    <div>
+      <div id="sources"></div>
+      <button id="add">Add a source</button>
+    </div>
+  </div>
+
+  <section class="out" id="out" hidden aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <p class="marked" id="marked"></p>
+    <ul class="findings" id="findings"></ul>
+  </section>
+
+  <p class="note">Nothing you paste leaves this page: Python and figcheck run in your browser with <a href="https://pyodide.org">Pyodide</a>. figcheck checks that a number is there, not that it means the same thing, so treat it as a fast first filter. To use it in code: <pre>pip install figcheck</pre></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+const EXAMPLE = {
+  answer: "The trial randomised 412 patients, and 38.5% responded to the study drug against 24.1% on placebo [1]. Median progression-free survival was 9.4 months (HR 0.72; 95% CI 0.61 to 0.89) [2]. Serious adverse events were seen in 21% of patients [1]. Around 6% stopped treatment early.",
+  sources: [
+    "In the phase 3 trial, 412 patients were randomised 1:1. The objective response rate was 38.5% with the study drug and 24.1% with placebo.",
+    "Median progression-free survival was 9.2 months versus 6.1 months (HR 0.72; 95% CI 0.61-0.89; p<0.001).",
+    "Grade 3 or higher adverse events occurred in 21% of patients on the study drug and 17% on placebo.",
+  ],
+};
+
+// Runs inside Pyodide. Citation markers are blanked out before numbers are
+// found, so "[2]" is not marked as a figure.
+const PY = `
+import json
+from figcheck import check, find_numbers
+from figcheck.citations import DEFAULT_MARKER
+
+def run(answer, sources_json):
+    report = check(answer, json.loads(sources_json))
+    flagged = {}
+    for f in report.findings:
+        for fig in (f.figure or "").split(", "):
+            if fig:
+                flagged.setdefault(fig, f.kind)
+    plain = DEFAULT_MARKER.sub(lambda m: " " * len(m.group(0)), answer)
+    marks = [{"start": n.start, "end": n.end, "bad": n.text in flagged} for n in find_numbers(plain)]
+    findings = [{"kind": f.kind, "text": f.describe(), "sentence": f.sentence} for f in report.findings]
+    return json.dumps({"figures": report.figures, "sentences": report.sentences, "findings": findings, "marks": marks})
+`;
+
+const $ = (id) => document.getElementById(id);
+let runPy;
+
+function addSource(text = "") {
+  const n = $("sources").children.length + 1;
+  const box = document.createElement("div");
+  box.className = "source";
+  box.innerHTML = `<label for="s${n}">Source [${n}]</label><textarea id="s${n}" spellcheck="false"></textarea>`;
+  box.querySelector("textarea").value = text;
+  $("sources").append(box);
+}
+
+function escape(s) {
+  return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+}
+
+function render(answer, result) {
+  let html = "", at = 0;
+  for (const m of result.marks) {
+    html += escape(answer.slice(at, m.start));
+    html += `<mark class="${m.bad ? "bad" : "ok"}">${escape(answer.slice(m.start, m.end))}</mark>`;
+    at = m.end;
+  }
+  $("marked").innerHTML = html + escape(answer.slice(at));
+
+  const n = result.findings.length;
+  $("verdict").className = "verdict " + (n ? "bad" : "good");
+  $("verdict").innerHTML = n
+    ? `<em>${n} problem${n > 1 ? "s" : ""}</em> in ${result.figures} figures`
+    : `<em>All ${result.figures} figures</em> are in the sources they cite`;
+
+  $("findings").innerHTML = result.findings.map((f) =>
+    `<li><span class="kind ${f.kind}">${f.kind}</span> ${escape(f.text)}<span class="quote">${escape(f.sentence)}</span></li>`
+  ).join("");
+  $("out").hidden = false;
+}
+
+function check() {
+  const answer = $("answer").value;
+  const sources = {};
+  [...$("sources").querySelectorAll("textarea")].forEach((t, i) => { if (t.value.trim()) sources[i + 1] = t.value; });
+  try {
+    render(answer, JSON.parse(runPy(answer, JSON.stringify(sources))));
+  } catch (err) {
+    $("status").textContent = "Something went wrong: " + err.message;
+  }
+}
+
+async function start() {
+  const pyodide = await loadPyodide();
+  await pyodide.loadPackage("micropip");
+  await pyodide.pyimport("micropip").install("figcheck");
+  pyodide.runPython(PY);
+  runPy = pyodide.globals.get("run");
+  const version = pyodide.runPython("import figcheck; figcheck.__version__");
+  $("run").disabled = false;
+  $("run").textContent = "Check the numbers";
+  $("status").textContent = `figcheck ${version} is ready.`;
+  check();
+}
+
+$("answer").value = EXAMPLE.answer;
+EXAMPLE.sources.forEach((s) => addSource(s));
+$("add").onclick = () => addSource();
+$("run").onclick = check;
+start().catch((err) => { $("status").textContent = "Could not start Python: " + err.message; });
+</script>
+</body>
+</html>

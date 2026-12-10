@@ -8,6 +8,8 @@
 
 Catch made-up numbers in RAG answers.
 
+**[Try it in your browser](https://brijeshd16.github.io/figcheck/)**: paste an answer and its sources, and the wrong numbers light up. Nothing leaves the page.
+
 A model answering from retrieved documents will now and then write a figure that isn't in any of them. A response rate one point off, a hazard ratio borrowed from another trial, a sample size from nowhere. The sentence reads fine and the citation looks right, so nobody notices. In most products that's embarrassing. In pharma, insurance or finance it's a compliance problem.
 
 figcheck takes an answer and the sources it cites, finds every number in each sentence and checks that it appears in one of the sources that sentence cites. It doesn't call a model, has no dependencies and runs in a few milliseconds, so you can put it in front of every answer before a user sees it.
