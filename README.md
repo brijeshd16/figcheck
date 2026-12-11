@@ -86,7 +86,7 @@ def answer_question(question, sources):
     return answer
 ```
 
-[`examples/langfuse_score.py`](https://github.com/brijeshd16/figcheck/blob/main/examples/langfuse_score.py) is a runnable version that also records how many figures failed.
+[`examples/langfuse_score.py`](https://github.com/brijeshd16/figcheck/blob/main/examples/langfuse_score.py) is a runnable version that also records how many figures failed. The `examples/` folder also includes [`fastapi_guard.py`](https://github.com/brijeshd16/figcheck/blob/main/examples/fastapi_guard.py), [`langchain_guard.py`](https://github.com/brijeshd16/figcheck/blob/main/examples/langchain_guard.py), and [`bedrock_guard.py`](https://github.com/brijeshd16/figcheck/blob/main/examples/bedrock_guard.py), plus `check_batch()` for CI suites.
 
 ## What it reports
 
