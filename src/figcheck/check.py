@@ -57,6 +57,28 @@ class Report:
             "findings": [asdict(f) for f in self.findings],
         }
 
+    def to_junit_xml(self) -> str:
+        """Render the report as a minimal JUnit XML test suite for CI."""
+        from xml.sax.saxutils import escape
+
+        failures = len(self.findings)
+        cases = []
+        if not self.findings:
+            cases.append('  <testcase classname="figcheck" name="figures_grounded"/>')
+        else:
+            for idx, f in enumerate(self.findings, 1):
+                msg = escape(f.describe())
+                cases.append(
+                    f'  <testcase classname="figcheck" name="finding_{idx}_{escape(f.kind)}">'
+                    f'<failure message="{msg}">{escape(f.sentence)}</failure></testcase>'
+                )
+        body = "\n".join(cases)
+        tests = max(1, failures)
+        return (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<testsuite name="figcheck" tests="{tests}" failures="{failures}">\n{body}\n</testsuite>\n'
+        )
+
 
 def check(
     answer: str,
@@ -143,3 +165,31 @@ def check_batch(
         "ok": passed == len(reports),
         "reports": [r.to_dict() for r in reports],
     }
+
+
+def guard(
+    generate_fn,
+    sources: Mapping[str | int, str],
+    *,
+    retries: int = 1,
+    allow_rounding: bool = True,
+    require_citations: bool = True,
+    skip_years: bool = False,
+    marker: re.Pattern[str] = DEFAULT_MARKER,
+) -> tuple[str, Report]:
+    """Call ``generate_fn(feedback)``, verify with ``check()``, and retry once with findings if it fails."""
+    feedback: str | None = None
+    for attempt in range(retries + 1):
+        answer = generate_fn(feedback)
+        report = check(
+            answer,
+            sources,
+            allow_rounding=allow_rounding,
+            require_citations=require_citations,
+            skip_years=skip_years,
+            marker=marker,
+        )
+        if report.ok or attempt >= retries:
+            return answer, report
+        feedback = "Fix these ungrounded figures: " + "; ".join(f.describe() for f in report.findings)
+    return answer, report
