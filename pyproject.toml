@@ -34,6 +34,9 @@ Changelog = "https://github.com/brijeshd16/figcheck/releases"
 [project.scripts]
 figcheck = "figcheck.cli:main"
 
+[project.entry-points.pytest11]
+figcheck = "figcheck.pytest_plugin"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
