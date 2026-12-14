@@ -16,6 +16,14 @@ figcheck takes an answer and the sources it cites, finds every number in each se
 
 ## Install
 
+Run without installing using [`uvx`](https://docs.astral.sh/uv/guides/tools/):
+
+```
+uvx figcheck examples/answer.md --sources examples/sources
+```
+
+Or install with pip:
+
 ```
 pip install figcheck
 ```
