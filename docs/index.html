@@ -13,65 +13,96 @@
 @font-face { font-family: "Instrument Serif"; src: url(instrument-serif.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Instrument Serif"; font-style: italic; src: url(instrument-serif-italic.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Inter"; font-weight: 400 600; src: url(inter.woff2) format("woff2"); font-display: swap; }
-:root { --bg: #0b0b0c; --card: #151517; --line: #26262a; --line-2: #34343a; --text: #f2efe8; --text-2: #b3afa6; --text-3: #7d7a74; --gold: #d6b97c; --gold-2: #ecd9ae; --red: #e8a090; --green: #9cc9a0; color-scheme: dark; }
+:root { --bg: #0b0b0c; --bg-2: #111113; --card: #151518; --line: #25252a; --line-2: #34343b; --text: #f2efe8; --text-2: #b3afa6; --text-3: #83807a; --gold: #d6b97c; --gold-2: #ecd9ae; --red: #e89b8b; --green: #7fd49a; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: var(--gold-2); text-underline-offset: 3px; }
-main { max-width: 1100px; margin: 0 auto; padding: 56px 24px 80px; }
-.eyebrow { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
-h1 { margin: 12px 0 8px; font: italic 400 clamp(52px, 8vw, 84px)/1 "Instrument Serif", Georgia, serif; color: var(--gold-2); }
-.lede { margin: 0; max-width: 40em; color: var(--text-2); font-size: 18px; }
-.links { margin-top: 14px; font-size: 14px; color: var(--text-3); }
-.links a { margin-right: 16px; }
-.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; margin-top: 40px; }
-label { display: block; margin: 0 0 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
-textarea { width: 100%; resize: vertical; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: 400 15px/1.55 Inter, system-ui, sans-serif; }
+a { color: var(--gold-2); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.top { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; }
+.top .brand { font: italic 400 24px/1 "Instrument Serif", Georgia, serif; color: var(--gold); }
+.top .nav { display: flex; gap: 16px; font-size: 14px; }
+.top .nav a { color: var(--text-2); }
+main { max-width: 1120px; margin: 0 auto; padding: 16px 24px 80px; }
+.hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; }
+.eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+h1 { margin: 6px 0 6px; font: italic 400 clamp(42px, 6vw, 64px)/1 "Instrument Serif", Georgia, serif; color: var(--gold-2); }
+.lede { margin: 0; max-width: 42em; color: var(--text-2); font-size: 16.5px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+.chip-label { font-size: 12px; color: var(--text-3); margin-right: 4px; }
+.chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text-2); font: 400 12.5px/1 Inter, sans-serif; cursor: pointer; }
+.chip:hover { border-color: var(--gold); color: var(--text); }
+.playground { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+label { display: block; margin: 0 0 6px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+textarea { width: 100%; resize: vertical; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); color: var(--text); font: 400 14.5px/1.55 Inter, system-ui, sans-serif; }
 textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-#answer { min-height: 190px; }
-.source { margin-bottom: 14px; }
-.source textarea { min-height: 84px; }
-.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
-button { font: 500 14.5px/1 Inter, sans-serif; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--text); cursor: pointer; }
-button.go { background: var(--gold); border-color: var(--gold); color: #17130b; }
-button:disabled { opacity: .5; cursor: wait; }
-.status { font-size: 14px; color: var(--text-3); }
-.out { margin-top: 36px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+#answer { min-height: 160px; }
+.source { margin-bottom: 10px; }
+.source textarea { min-height: 70px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+button.btn { font: 500 13.5px/1 Inter, sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--text); cursor: pointer; }
+button.btn.go { background: var(--gold); border-color: var(--gold); color: #17130b; }
+button.btn:disabled { opacity: .5; cursor: wait; }
+.status { font-size: 13px; color: var(--text-3); }
+.out { margin-top: 20px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
 .out[hidden] { display: none; }
-.verdict { margin: 0 0 16px; font: 400 32px/1.1 "Instrument Serif", Georgia, serif; }
+.verdict { margin: 0 0 12px; font: 400 28px/1.1 "Instrument Serif", Georgia, serif; }
 .verdict.bad em { color: var(--red); } .verdict.good em { color: var(--green); }
-.marked { margin: 0; color: var(--text-2); font-size: 17px; line-height: 1.8; white-space: pre-wrap; }
-mark { padding: 1px 4px; border-radius: 5px; color: inherit; }
-mark.ok { background: rgba(156, 201, 160, .16); box-shadow: inset 0 -2px 0 rgba(156, 201, 160, .6); }
-mark.bad { background: rgba(232, 160, 144, .2); box-shadow: inset 0 -2px 0 var(--red); color: var(--text); }
-ul.findings { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-ul.findings li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.kind { display: inline-block; min-width: 118px; font: 400 13px/1 "DejaVu Sans Mono", ui-monospace, monospace; color: var(--red); }
+.marked { margin: 0; color: var(--text-2); font-size: 16px; line-height: 1.75; white-space: pre-wrap; }
+mark { padding: 1px 5px; border-radius: 5px; color: inherit; }
+mark.ok { background: rgba(127, 212, 154, .16); box-shadow: inset 0 -2px 0 rgba(127, 212, 154, .6); }
+mark.bad { background: rgba(232, 155, 139, .2); box-shadow: inset 0 -2px 0 var(--red); color: var(--text); }
+ul.findings { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+ul.findings li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.kind { display: inline-block; min-width: 112px; font: 400 12.5px/1 "DejaVu Sans Mono", ui-monospace, monospace; color: var(--red); }
 .kind.wrong_source, .kind.uncited { color: var(--gold-2); }
-.quote { display: block; margin-top: 6px; font-size: 14px; color: var(--text-3); }
-.note { margin-top: 40px; font-size: 14px; color: var(--text-3); max-width: 46em; }
-pre { display: inline; font: 400 14px "DejaVu Sans Mono", ui-monospace, monospace; color: var(--gold-2); }
-@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } main { padding-top: 36px; } }
+.quote { display: block; margin-top: 4px; font-size: 13px; color: var(--text-3); }
+.tabs { margin-top: 24px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
+.tab-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; gap: 10px; }
+.tab-btns { display: flex; gap: 6px; }
+.tab { padding: 6px 12px; border-radius: 8px; border: none; background: transparent; color: var(--text-3); font: 500 13px/1 Inter, sans-serif; cursor: pointer; }
+.tab.active { background: var(--card); color: var(--gold-2); border: 1px solid var(--line-2); }
+.copy { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); color: var(--text-2); font: 500 12px/1 Inter, sans-serif; cursor: pointer; }
+.tabs pre { margin: 0; padding: 16px 18px; font: 400 13.5px/1.6 "DejaVu Sans Mono", ui-monospace, monospace; color: var(--gold-2); overflow-x: auto; }
+@media (max-width: 820px) { .playground { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="https://brijeshd16.com/toolkit">Regulated AI Toolkit</a>
+  <nav class="nav">
+    <a href="https://github.com/brijeshd16/figcheck">GitHub</a>
+    <a href="https://pypi.org/project/figcheck/">PyPI</a>
+    <a href="https://brijeshd16.com/notes/figcheck-guards">Guides</a>
+  </nav>
+</header>
 <main>
-  <span class="eyebrow">Python library · runs in your browser</span>
-  <h1>figcheck</h1>
-  <p class="lede">Paste an answer from your RAG system and the sources it cites. Every number that isn't in the source its sentence cites gets marked.</p>
-  <p class="links"><a href="https://github.com/brijeshd16/figcheck">GitHub</a><a href="https://pypi.org/project/figcheck/">PyPI</a><a href="https://brijeshd16.com/notes/rag-numbers">Why numbers go wrong</a></p>
-
-  <div class="grid">
+  <div class="hero">
     <div>
-      <label for="answer">Answer, with citation markers like [1]</label>
+      <span class="eyebrow">02 · RAG Number Guardrail · Runs in Browser</span>
+      <h1>figcheck</h1>
+      <p class="lede">Paste an AI answer and its cited sources. Every wrong, mis-cited, or uncited number lights up.</p>
+    </div>
+  </div>
+
+  <div class="chips">
+    <span class="chip-label">Try preset:</span>
+    <button class="chip" data-preset="clinical" type="button">Clinical trial bugs (3 errors)</button>
+    <button class="chip" data-preset="finance" type="button">Financial mismatch (1 error)</button>
+    <button class="chip" data-preset="clean" type="button">Clean answer (0 errors)</button>
+  </div>
+
+  <div class="playground">
+    <div>
+      <label for="answer">Answer (with citations like [1])</label>
       <textarea id="answer" spellcheck="false"></textarea>
       <div class="row">
-        <button class="go" id="run" disabled>Loading Python…</button>
-        <span class="status" id="status">Starting Python in your browser. This takes a few seconds the first time.</span>
+        <button class="btn go" id="run" disabled>Loading Python…</button>
+        <span class="status" id="status">Loading Pyodide in your browser (first load takes a few seconds)...</span>
       </div>
     </div>
     <div>
       <div id="sources"></div>
-      <button id="add">Add a source</button>
+      <button class="btn" id="add" type="button">+ Add source</button>
     </div>
   </div>
 
@@ -81,22 +112,45 @@ pre { display: inline; font: 400 14px "DejaVu Sans Mono", ui-monospace, monospac
     <ul class="findings" id="findings"></ul>
   </section>
 
-  <p class="note">Nothing you paste leaves this page: Python and figcheck run in your browser with <a href="https://pyodide.org">Pyodide</a>. figcheck checks that a number is there, not that it means the same thing, so treat it as a fast first filter. To use it in code: <pre>pip install figcheck</pre></p>
+  <section class="tabs" aria-label="How to run figcheck">
+    <div class="tab-bar">
+      <div class="tab-btns">
+        <button class="tab active" data-tab="cli" type="button">Terminal (uvx)</button>
+        <button class="tab" data-tab="py" type="button">Python guard()</button>
+        <button class="tab" data-tab="ci" type="button">GitHub Actions</button>
+      </div>
+      <button class="copy" id="copy-cmd" type="button">Copy</button>
+    </div>
+    <pre id="tab-code">uvx figcheck examples/answer.md --sources examples/sources</pre>
+  </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
 <script>
-const EXAMPLE = {
-  answer: "The trial randomised 412 patients, and 38.5% responded to the study drug against 24.1% on placebo [1]. Median progression-free survival was 9.4 months (HR 0.72; 95% CI 0.61 to 0.89) [2]. Serious adverse events were seen in 21% of patients [1]. Around 6% stopped treatment early.",
-  sources: [
-    "In the phase 3 trial, 412 patients were randomised 1:1. The objective response rate was 38.5% with the study drug and 24.1% with placebo.",
-    "Median progression-free survival was 9.2 months versus 6.1 months (HR 0.72; 95% CI 0.61-0.89; p<0.001).",
-    "Grade 3 or higher adverse events occurred in 21% of patients on the study drug and 17% on placebo.",
-  ],
+const PRESETS = {
+  clinical: {
+    answer: "The trial randomised 412 patients, and 38.5% responded to the study drug against 24.1% on placebo [1]. Median progression-free survival was 9.4 months (HR 0.72; 95% CI 0.61 to 0.89) [2]. Serious adverse events were seen in 21% of patients [1]. Around 6% stopped treatment early.",
+    sources: [
+      "In the phase 3 trial, 412 patients were randomised 1:1. The objective response rate was 38.5% with the study drug and 24.1% with placebo.",
+      "Median progression-free survival was 9.2 months versus 6.1 months (HR 0.72; 95% CI 0.61-0.89; p<0.001).",
+      "Grade 3 or higher adverse events occurred in 21% of patients on the study drug and 17% on placebo.",
+    ],
+  },
+  finance: {
+    answer: "Annual recurring revenue grew 42% year over year to $18.4M [1]. Gross margin held steady at 79% [1].",
+    sources: [
+      "Annual recurring revenue grew 38% year over year to $18.4M, with gross margin at 79%.",
+    ],
+  },
+  clean: {
+    answer: "412 patients were randomised 1:1, with a 38.5% response rate on the study drug vs 24.1% on placebo [1]. Median PFS was 9.2 months [2].",
+    sources: [
+      "In the phase 3 trial, 412 patients were randomised 1:1. Objective response rate was 38.5% with the study drug and 24.1% with placebo.",
+      "Median progression-free survival was 9.2 months versus 6.1 months.",
+    ],
+  },
 };
 
-// Runs inside Pyodide. Citation markers are blanked out before numbers are
-// found, so "[2]" is not marked as a figure.
 const PY = `
 import json
 from figcheck import check, find_numbers
@@ -125,6 +179,14 @@ function addSource(text = "") {
   box.innerHTML = `<label for="s${n}">Source [${n}]</label><textarea id="s${n}" spellcheck="false"></textarea>`;
   box.querySelector("textarea").value = text;
   $("sources").append(box);
+}
+
+function loadPreset(name) {
+  const p = PRESETS[name];
+  $("answer").value = p.answer;
+  $("sources").innerHTML = "";
+  p.sources.forEach((s) => addSource(s));
+  if (runPy) check();
 }
 
 function escape(s) {
@@ -171,13 +233,33 @@ async function start() {
   runPy = pyodide.globals.get("run");
   const version = pyodide.runPython("import figcheck; figcheck.__version__");
   $("run").disabled = false;
-  $("run").textContent = "Check the numbers";
-  $("status").textContent = `figcheck ${version} is ready.`;
+  $("run").textContent = "Check numbers";
+  $("status").textContent = `figcheck ${version} ready (runs locally in browser).`;
   check();
 }
 
-$("answer").value = EXAMPLE.answer;
-EXAMPLE.sources.forEach((s) => addSource(s));
+const snippets = {
+  cli: "uvx figcheck examples/answer.md --sources examples/sources",
+  py: "from figcheck import guard\nanswer, report = guard(lambda fb: call_model(q, sources, fb), sources, retries=1)",
+  ci: "- uses: brijeshd16/figcheck-action@v1\n  with:\n    answer: outputs/answer.md\n    sources: outputs/sources/"
+};
+let active = "cli";
+document.querySelectorAll(".tab").forEach((t) => {
+  t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+    t.classList.add("active");
+    active = t.dataset.tab;
+    $("tab-code").textContent = snippets[active];
+  });
+});
+$("copy-cmd").addEventListener("click", async (e) => {
+  await navigator.clipboard.writeText(snippets[active]);
+  e.target.textContent = "Copied";
+  setTimeout(() => { e.target.textContent = "Copy"; }, 1400);
+});
+
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => loadPreset(c.dataset.preset)));
+loadPreset("clinical");
 $("add").onclick = () => addSource();
 $("run").onclick = check;
 start().catch((err) => { $("status").textContent = "Could not start Python: " + err.message; });
