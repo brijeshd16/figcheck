@@ -46,16 +46,20 @@ def normalise(text: str) -> str:
     return text
 
 
-def find_numbers(text: str, *, skip_years: bool = False) -> list[Number]:
+def find_numbers(text: str, *, skip_years: bool = False, decimal_comma: bool = False) -> list[Number]:
     """Return every number in ``text`` in reading order.
 
     Thousands separators (``1,234`` or a thin space) are folded into the value.
+    With decimal_comma enabled, 0,72 is decimal but 1,200 remains grouped.
     A hyphen between two numbers is read as a range, not as a minus sign,
     so ``0.61-0.89`` gives two positive numbers.
     """
     text = normalise(text)
     found: list[Number] = []
-    for m in _NUMBER.finditer(text):
+    # Normalize only the scan buffer so Number.text and offsets refer to the input.
+    # Three digits after a comma keep the existing thousands convention.
+    scan = re.sub(r"(?<=\d),(?=\d)(?!\d{3}(?!\d))", ".", text) if decimal_comma else text
+    for m in _NUMBER.finditer(scan):
         sign = m.group("sign") or ""
         if sign == "-" and m.start() > 0 and (text[m.start() - 1].isdigit() or text[m.start() - 1] == "%"):
             sign = ""  # "10-20" is a range
