@@ -58,3 +58,17 @@ def test_rounding_goes_one_way():
 def test_rounding_has_limits():
     claim, source = find_numbers("12%")[0], find_numbers("12.6%")[0]
     assert not same_value(claim, source)
+
+
+def test_decimal_comma_is_optional_and_keeps_source_spans():
+    text = "Change 0,72 and 9,4% over 1,200 orders"
+    assert values("0,72") == [Decimal("0"), Decimal("72")]
+    nums = find_numbers(text, decimal_comma=True)
+    assert [n.value for n in nums] == [Decimal("0.72"), Decimal("9.4"), Decimal("1200")]
+    assert [n.decimals for n in nums] == [2, 1, 0]
+    assert nums[1].percent
+    assert [text[n.start : n.end] for n in nums] == [n.text for n in nums] == ["0,72", "9,4%", "1,200"]
+
+
+def test_decimal_comma_with_exponents_and_grouped_numbers():
+    assert values("-1,2345e2 and 1,200.50", decimal_comma=True) == [Decimal("-123.45"), Decimal("1200.50")]

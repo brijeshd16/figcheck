@@ -76,3 +76,9 @@ def test_report_as_dict():
     d = check("The response rate was 42% [1].", SOURCES).to_dict()
     assert d["ok"] is False
     assert d["findings"][0]["kind"] == UNSUPPORTED
+
+
+def test_decimal_comma_applies_to_both_claims_and_sources():
+    report = check("Growth was 9,4% and margin was 0.72 [1].", {1: "Growth 9.4%, margin 0,72."}, decimal_comma=True)
+    assert report.ok
+    assert report.figures == 2

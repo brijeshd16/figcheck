@@ -87,6 +87,7 @@ def check(
     allow_rounding: bool = True,
     require_citations: bool = True,
     skip_years: bool = False,
+    decimal_comma: bool = False,
     marker: re.Pattern[str] = DEFAULT_MARKER,
 ) -> Report:
     """Check every figure in ``answer`` against the sources its sentence cites.
@@ -95,14 +96,14 @@ def check(
     for example ``{"1": "...", "2": "..."}``. Integer keys are accepted too.
     """
     texts = {str(k): v for k, v in sources.items()}
-    source_numbers = {sid: find_numbers(t) for sid, t in texts.items()}
+    source_numbers = {sid: find_numbers(t, decimal_comma=decimal_comma) for sid, t in texts.items()}
 
     findings: list[Finding] = []
     sentences = split_sentences(answer, marker)
     total = 0
 
     for sent in sentences:
-        figures = find_numbers(sent.text, skip_years=skip_years)
+        figures = find_numbers(sent.text, skip_years=skip_years, decimal_comma=decimal_comma)
         total += len(figures)
 
         missing = [c for c in sent.cited if c not in texts]

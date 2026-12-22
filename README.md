@@ -107,6 +107,10 @@ def answer_question(question, sources):
 
 ## How matching works
 
+For decimal commas, pass `decimal_comma=True` to `find_numbers` or `check`. This reads
+`0,72` as 0.72 and `9,4%` as 9.4% in both answers and sources. A comma followed by exactly
+three digits still marks a thousands group, so `1,200` remains 1200. The default is unchanged.
+
 - **Citation markers.** `[1]`, `[1, 2]`, `[1-3]` and `[2,4-6]`. A marker placed right after the full stop (`...in 2021.[3]`) is attached to the sentence before it. Pass your own regex to `check(..., marker=...)` if you use another style.
 - **Numbers.** Thousands separators, Unicode minus signs, ranges written with a hyphen or an en dash (`0.61-0.89` is two numbers, not a negative one), percentages, `p<0.001` and scientific notation. Numbers that belong to names, like IL-13 or PD-1, are ignored.
 - **Rounding.** A figure written with fewer decimals matches a source value that rounds to it, so `39%` is supported by `38.5%`. It never works the other way: `38.5%` is not supported by `39%`. Use `--exact` to turn rounding off.
